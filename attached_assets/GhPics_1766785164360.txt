@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign Up - ImageMarket</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#3B82F6',
+secondary: '#10B981'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+</style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+<!-- Header Section -->
+<header class="w-full bg-white border-b border-gray-200">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<!-- Logo and Back Link -->
+<div class="flex items-center space-x-6">
+<h1 class="text-2xl font-['Pacifico'] text-primary">ImageMarket</h1>
+<a href="https://readdy.ai/home/6ebd598b-bcfc-4b6c-b8cb-d3287831126e/c613b829-30ad-4301-a043-8658db0e9ec1" data-readdy="true" class="text-gray-600 hover:text-primary transition-colors text-sm font-medium flex items-center space-x-1">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-arrow-left-line text-sm"></i>
+</div>
+<span>Back to Home</span>
+</a>
+</div>
+<!-- Sign In Link -->
+<div class="flex items-center">
+<span class="text-gray-600 text-sm mr-2">Already have an account?</span>
+<button class="text-primary hover:text-blue-600 transition-colors text-sm font-medium whitespace-nowrap !rounded-button">
+Sign In
+</button>
+</div>
+</div>
+</div>
+</header>
+
+<!-- Main Content -->
+<main class="flex-1 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+<div class="max-w-md w-full">
+<!-- Sign Up Form Container -->
+<div class="bg-white rounded-2xl shadow-lg p-8">
+<!-- Form Header -->
+<div class="text-center mb-8">
+<h2 class="text-3xl font-bold text-gray-900 mb-2">Create Your Account</h2>
+<p class="text-gray-600">Join thousands of creators and buyers in our marketplace</p>
+</div>
+
+<!-- Social Login Options -->
+<div class="space-y-3 mb-6">
+<button class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-button hover:bg-gray-50 transition-colors font-medium text-gray-700 whitespace-nowrap !rounded-button">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-google-fill text-red-500"></i>
+</div>
+Continue with Google
+</button>
+<button class="w-full flex items-center justify-center px-4 py-3 border border-gray-300 rounded-button hover:bg-gray-50 transition-colors font-medium text-gray-700 whitespace-nowrap !rounded-button">
+<div class="w-5 h-5 flex items-center justify-center mr-3">
+<i class="ri-facebook-fill text-blue-600"></i>
+</div>
+Continue with Facebook
+</button>
+</div>
+
+<!-- Divider -->
+<div class="relative mb-6">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-gray-300"></div>
+</div>
+<div class="relative flex justify-center text-sm">
+<span class="px-2 bg-white text-gray-500">OR</span>
+</div>
+</div>
+
+<!-- Registration Form -->
+<form class="space-y-4">
+<!-- Name Fields -->
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">First Name</label>
+<input type="text" placeholder="John" class="w-full px-3 py-2 border border-gray-300 rounded-button focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">Last Name</label>
+<input type="text" placeholder="Doe" class="w-full px-3 py-2 border border-gray-300 rounded-button focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+</div>
+
+<!-- Email Field -->
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">Email Address</label>
+<input type="email" placeholder="john.doe@example.com" class="w-full px-3 py-2 border border-gray-300 rounded-button focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+
+<!-- Password Field -->
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+<div class="relative">
+<input type="password" id="password" placeholder="Create a strong password" class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-button focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+<button type="button" id="togglePassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-eye-line text-sm"></i>
+</div>
+</button>
+</div>
+</div>
+
+<!-- Confirm Password Field -->
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password</label>
+<div class="relative">
+<input type="password" id="confirmPassword" placeholder="Confirm your password" class="w-full px-3 py-2 pr-10 border border-gray-300 rounded-button focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+<button type="button" id="toggleConfirmPassword" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-eye-line text-sm"></i>
+</div>
+</button>
+</div>
+</div>
+
+<!-- Account Type Selection -->
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-3">Account Type</label>
+<div class="grid grid-cols-2 gap-3">
+<label class="relative cursor-pointer">
+<input type="radio" name="accountType" value="buyer" class="sr-only peer" checked>
+<div class="flex items-center p-3 border-2 border-gray-300 rounded-button peer-checked:border-primary peer-checked:bg-blue-50 transition-colors">
+<div class="w-4 h-4 rounded-full border-2 border-gray-300 peer-checked:border-primary peer-checked:bg-primary relative mr-3">
+<div class="w-2 h-2 bg-white rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div>
+<div class="font-medium text-gray-900">Buyer</div>
+<div class="text-xs text-gray-600">Purchase images</div>
+</div>
+</div>
+</label>
+<label class="relative cursor-pointer">
+<input type="radio" name="accountType" value="seller" class="sr-only peer">
+<div class="flex items-center p-3 border-2 border-gray-300 rounded-button peer-checked:border-primary peer-checked:bg-blue-50 transition-colors">
+<div class="w-4 h-4 rounded-full border-2 border-gray-300 peer-checked:border-primary peer-checked:bg-primary relative mr-3">
+<div class="w-2 h-2 bg-white rounded-full absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-0 peer-checked:opacity-100"></div>
+</div>
+<div>
+<div class="font-medium text-gray-900">Seller</div>
+<div class="text-xs text-gray-600">Sell your images</div>
+</div>
+</div>
+</label>
+</div>
+</div>
+
+<!-- Terms Acceptance -->
+<div class="flex items-start space-x-3 pt-2">
+<label class="relative cursor-pointer flex-shrink-0">
+<input type="checkbox" class="sr-only peer" required>
+<div class="w-5 h-5 border-2 border-gray-300 rounded peer-checked:border-primary peer-checked:bg-primary transition-colors flex items-center justify-center">
+<div class="w-3 h-3 flex items-center justify-center opacity-0 peer-checked:opacity-100">
+<i class="ri-check-line text-white text-xs"></i>
+</div>
+</div>
+</label>
+<div class="text-sm text-gray-600">
+I agree to the <a href="#" class="text-primary hover:text-blue-600 underline">Terms of Service</a> and <a href="#" class="text-primary hover:text-blue-600 underline">Privacy Policy</a>
+</div>
+</div>
+
+<!-- Sign Up Button -->
+<button type="submit" class="w-full bg-primary text-white py-3 rounded-button hover:bg-blue-600 transition-colors font-medium mt-6 whitespace-nowrap !rounded-button">
+Create Account
+</button>
+</form>
+
+<!-- Sign In Link -->
+<div class="text-center mt-6 pt-6 border-t border-gray-200">
+<span class="text-gray-600 text-sm">Already have an account? </span>
+<button class="text-primary hover:text-blue-600 transition-colors text-sm font-medium whitespace-nowrap !rounded-button">
+Sign In
+</button>
+</div>
+</div>
+</div>
+</main>
+
+<script id="password-toggle">
+document.addEventListener('DOMContentLoaded', function() {
+const passwordField = document.getElementById('password');
+const confirmPasswordField = document.getElementById('confirmPassword');
+const togglePassword = document.getElementById('togglePassword');
+const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+
+togglePassword.addEventListener('click', function() {
+const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
+passwordField.setAttribute('type', type);
+const icon = this.querySelector('i');
+if (type === 'password') {
+icon.className = 'ri-eye-line text-sm';
+} else {
+icon.className = 'ri-eye-off-line text-sm';
+}
+});
+
+toggleConfirmPassword.addEventListener('click', function() {
+const type = confirmPasswordField.getAttribute('type') === 'password' ? 'text' : 'password';
+confirmPasswordField.setAttribute('type', type);
+const icon = this.querySelector('i');
+if (type === 'password') {
+icon.className = 'ri-eye-line text-sm';
+} else {
+icon.className = 'ri-eye-off-line text-sm';
+}
+});
+});
+</script>
+
+<script id="form-validation">
+document.addEventListener('DOMContentLoaded', function() {
+const form = document.querySelector('form');
+const passwordField = document.getElementById('password');
+const confirmPasswordField = document.getElementById('confirmPassword');
+
+form.addEventListener('submit', function(e) {
+e.preventDefault();
+
+const password = passwordField.value;
+const confirmPassword = confirmPasswordField.value;
+
+if (password !== confirmPassword) {
+confirmPasswordField.classList.add('border-red-500');
+confirmPasswordField.focus();
+return;
+} else {
+confirmPasswordField.classList.remove('border-red-500');
+}
+
+console.log('Form submitted successfully');
+});
+
+confirmPasswordField.addEventListener('input', function() {
+const password = passwordField.value;
+const confirmPassword = this.value;
+
+if (password !== confirmPassword && confirmPassword.length > 0) {
+this.classList.add('border-red-500');
+} else {
+this.classList.remove('border-red-500');
+}
+});
+});
+</script>
+
+<script id="radio-button-styling">
+document.addEventListener('DOMContentLoaded', function() {
+const radioInputs = document.querySelectorAll('input[name="accountType"]');
+
+radioInputs.forEach(input => {
+input.addEventListener('change', function() {
+radioInputs.forEach(radio => {
+const container = radio.closest('label').querySelector('div');
+const circle = container.querySelector('.w-4.h-4');
+const dot = circle.querySelector('.w-2.h-2');
+
+if (radio.checked) {
+container.classList.add('border-primary', 'bg-blue-50');
+container.classList.remove('border-gray-300');
+circle.classList.add('border-primary', 'bg-primary');
+circle.classList.remove('border-gray-300');
+dot.classList.remove('opacity-0');
+dot.classList.add('opacity-100');
+} else {
+container.classList.remove('border-primary', 'bg-blue-50');
+container.classList.add('border-gray-300');
+circle.classList.remove('border-primary', 'bg-primary');
+circle.classList.add('border-gray-300');
+dot.classList.add('opacity-0');
+dot.classList.remove('opacity-100');
+}
+});
+});
+});
+});
+</script>
+
+<script id="checkbox-styling">
+document.addEventListener('DOMContentLoaded', function() {
+const checkbox = document.querySelector('input[type="checkbox"]');
+
+checkbox.addEventListener('change', function() {
+const container = this.closest('label').querySelector('div');
+const icon = container.querySelector('div');
+
+if (this.checked) {
+container.classList.add('border-primary', 'bg-primary');
+container.classList.remove('border-gray-300');
+icon.classList.remove('opacity-0');
+icon.classList.add('opacity-100');
+} else {
+container.classList.remove('border-primary', 'bg-primary');
+container.classList.add('border-gray-300');
+icon.classList.add('opacity-0');
+icon.classList.remove('opacity-100');
+}
+});
+});
+</script>
+
+</body>
+</html>
+
+
+
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ImageMarket - Sell Your Creative Work</title>
+<script src="https://cdn.tailwindcss.com/3.4.16"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css">
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+primary: '#3B82F6',
+secondary: '#10B981'
+},
+borderRadius: {
+'none': '0px',
+'sm': '4px',
+DEFAULT: '8px',
+'md': '12px',
+'lg': '16px',
+'xl': '20px',
+'2xl': '24px',
+'3xl': '32px',
+'full': '9999px',
+'button': '8px'
+}
+}
+}
+}
+</script>
+<style>
+:where([class^="ri-"])::before {
+content: "\f3c2";
+}
+</style>
+</head>
+<body class="bg-white">
+<!-- Header Section -->
+<header class="w-full bg-white border-b border-gray-200 sticky top-0 z-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<!-- Logo -->
+<div class="flex items-center">
+<h1 class="text-2xl font-['Pacifico'] text-primary">ImageMarket</h1>
+</div>
+<!-- Search Bar -->
+<div class="flex-1 max-w-lg mx-8">
+<div class="relative">
+<input type="text" placeholder="Search images, categories..."
+class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+<div class="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 flex items-center justify-center">
+<i class="ri-search-line text-gray-400 text-sm"></i>
+</div>
+</div>
+</div>
+<!-- Navigation -->
+<div class="flex items-center space-x-4">
+<button class="text-gray-700 hover:text-primary transition-colors text-sm font-medium whitespace-nowrap !rounded-button">
+Sign In
+</button>
+<button class="bg-primary text-white px-4 py-2 rounded-button hover:bg-blue-600 transition-colors text-sm font-medium whitespace-nowrap !rounded-button">
+Sign Up
+</button>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-gray-700 hover:text-primary cursor-pointer transition-colors"></i>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Hero Banner -->
+<section class="relative w-full h-96 bg-cover bg-center bg-no-repeat"
+style="background-image: url('https://readdy.ai/api/search-image?query=Creative%20digital%20marketplace%20with%20photographers%20and%20artists%20showcasing%20their%20work%2C%20modern%20studio%20environment%20with%20cameras%20and%20artwork%2C%20soft%20natural%20lighting%2C%20clean%20white%20background%20on%20left%20side%20for%20text%20overlay%2C%20professional%20photography%20equipment%2C%20inspiring%20creative%20workspace&width=1200&height=600&seq=hero001&orientation=landscape');">
+<div class="absolute inset-0 bg-gradient-to-r from-white via-white/90 to-transparent"></div>
+<div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full flex items-center">
+<div class="w-full">
+<div class="max-w-lg">
+<h1 class="text-4xl font-bold text-gray-900 mb-4">
+Sell Your Creative Work
+</h1>
+<p class="text-lg text-gray-600 mb-6">
+Join thousands of photographers and artists earning from their passion. Upload, price, and sell your images to a global marketplace.
+</p>
+<div class="flex space-x-4">
+<button class="bg-primary text-white px-6 py-3 rounded-button hover:bg-blue-600 transition-colors font-medium whitespace-nowrap !rounded-button">
+Start Selling Now
+</button>
+<button class="border border-gray-300 text-gray-700 px-6 py-3 rounded-button hover:bg-gray-50 transition-colors font-medium whitespace-nowrap !rounded-button">
+Browse Images
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Image Upload Section -->
+<section class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold text-gray-900 mb-4">Upload Your Images</h2>
+<p class="text-lg text-gray-600">Start earning from your creative work in minutes</p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+<!-- Upload Zone -->
+<div class="bg-white rounded-xl p-8 shadow-sm">
+<div class="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:border-primary transition-colors cursor-pointer">
+<div class="w-16 h-16 flex items-center justify-center mx-auto mb-4">
+<i class="ri-upload-cloud-2-line text-4xl text-gray-400"></i>
+</div>
+<h3 class="text-lg font-semibold text-gray-900 mb-2">Drag & Drop Your Images</h3>
+<p class="text-gray-600 mb-4">or click to browse files</p>
+<button class="bg-primary text-white px-6 py-2 rounded-button hover:bg-blue-600 transition-colors font-medium whitespace-nowrap !rounded-button">
+Choose Files
+</button>
+<p class="text-sm text-gray-500 mt-4">Supports JPG, PNG, WebP up to 10MB</p>
+</div>
+</div>
+<!-- Upload Form -->
+<div class="bg-white rounded-xl p-8 shadow-sm">
+<h3 class="text-lg font-semibold text-gray-900 mb-6">Image Details</h3>
+<div class="space-y-4">
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Title</label>
+<input type="text" placeholder="Enter image title"
+class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Description</label>
+<textarea placeholder="Describe your image" rows="3"
+class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm resize-none"></textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Tags</label>
+<input type="text" placeholder="nature, landscape, sunset"
+class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+<div>
+<label class="block text-sm font-medium text-gray-700 mb-2">Price ($)</label>
+<input type="number" placeholder="5.00" min="1" step="0.01"
+class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+</div>
+<button class="w-full bg-secondary text-white py-3 rounded-button hover:bg-green-600 transition-colors font-medium whitespace-nowrap !rounded-button">
+Upload Image
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Featured Images Grid -->
+<section class="py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between mb-12">
+<div>
+<h2 class="text-3xl font-bold text-gray-900 mb-2">Featured Images</h2>
+<p class="text-gray-600">Trending and popular images from our community</p>
+</div>
+<button class="text-primary hover:text-blue-600 font-medium whitespace-nowrap !rounded-button">
+View All
+</button>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Image Card 1 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative aspect-square overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Stunning%20mountain%20landscape%20at%20golden%20hour%20with%20dramatic%20clouds%2C%20professional%20nature%20photography%2C%20high%20quality%20scenic%20view%2C%20vibrant%20colors%2C%20peaceful%20wilderness%20scene&width=300&height=300&seq=img001&orientation=squarish"
+alt="Mountain Landscape" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<div class="flex space-x-2">
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-eye-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-heart-line text-sm"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-semibold text-gray-900 mb-1">Mountain Sunrise</h3>
+<p class="text-sm text-gray-600 mb-2">by Sarah Chen</p>
+<p class="text-lg font-bold text-primary">$12.99</p>
+</div>
+</div>
+<!-- Image Card 2 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative aspect-square overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Modern%20office%20workspace%20with%20laptop%20and%20coffee%2C%20clean%20minimalist%20business%20photography%2C%20professional%20environment%2C%20natural%20lighting%2C%20productivity%20concept&width=300&height=300&seq=img002&orientation=squarish"
+alt="Office Workspace" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<div class="flex space-x-2">
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-eye-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-heart-line text-sm"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-semibold text-gray-900 mb-1">Modern Workspace</h3>
+<p class="text-sm text-gray-600 mb-2">by David Kim</p>
+<p class="text-lg font-bold text-primary">$8.99</p>
+</div>
+</div>
+<!-- Image Card 3 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative aspect-square overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Abstract%20geometric%20patterns%20with%20vibrant%20colors%2C%20modern%20digital%20art%2C%20creative%20design%20elements%2C%20contemporary%20artistic%20composition%2C%20bold%20shapes%20and%20gradients&width=300&height=300&seq=img003&orientation=squarish"
+alt="Abstract Art" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<div class="flex space-x-2">
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-eye-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-heart-line text-sm"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-semibold text-gray-900 mb-1">Abstract Geometry</h3>
+<p class="text-sm text-gray-600 mb-2">by Maria Lopez</p>
+<p class="text-lg font-bold text-primary">$15.99</p>
+</div>
+</div>
+<!-- Image Card 4 -->
+<div class="bg-white rounded-xl shadow-sm overflow-hidden hover:shadow-lg transition-shadow group">
+<div class="relative aspect-square overflow-hidden">
+<img src="https://readdy.ai/api/search-image?query=Advanced%20technology%20concept%20with%20circuit%20boards%20and%20digital%20elements%2C%20futuristic%20tech%20photography%2C%20innovation%20and%20connectivity%20theme%2C%20high-tech%20industrial%20design&width=300&height=300&seq=img004&orientation=squarish"
+alt="Technology" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+<div class="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center opacity-0 group-hover:opacity-100">
+<div class="flex space-x-2">
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-eye-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-shopping-cart-line text-sm"></i>
+</div>
+</button>
+<button class="bg-white text-gray-900 p-2 rounded-full hover:bg-gray-100 transition-colors whitespace-nowrap !rounded-button">
+<div class="w-4 h-4 flex items-center justify-center">
+<i class="ri-heart-line text-sm"></i>
+</div>
+</button>
+</div>
+</div>
+</div>
+<div class="p-4">
+<h3 class="font-semibold text-gray-900 mb-1">Tech Innovation</h3>
+<p class="text-sm text-gray-600 mb-2">by Alex Johnson</p>
+<p class="text-lg font-bold text-primary">$10.99</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Categories Navigation -->
+<section class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold text-gray-900 mb-4">Browse Categories</h2>
+<p class="text-lg text-gray-600">Discover images by category</p>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6">
+<!-- Nature Category -->
+<div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+<div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 bg-green-100 rounded-lg group-hover:bg-green-200 transition-colors">
+<i class="ri-leaf-line text-green-600 text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-900 mb-1">Nature</h3>
+<p class="text-sm text-gray-600">2,847 images</p>
+</div>
+<!-- Business Category -->
+<div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+<div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 bg-blue-100 rounded-lg group-hover:bg-blue-200 transition-colors">
+<i class="ri-briefcase-line text-blue-600 text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-900 mb-1">Business</h3>
+<p class="text-sm text-gray-600">1,923 images</p>
+</div>
+<!-- Abstract Category -->
+<div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+<div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 bg-purple-100 rounded-lg group-hover:bg-purple-200 transition-colors">
+<i class="ri-palette-line text-purple-600 text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-900 mb-1">Abstract</h3>
+<p class="text-sm text-gray-600">1,456 images</p>
+</div>
+<!-- Technology Category -->
+<div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+<div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 bg-indigo-100 rounded-lg group-hover:bg-indigo-200 transition-colors">
+<i class="ri-computer-line text-indigo-600 text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-900 mb-1">Technology</h3>
+<p class="text-sm text-gray-600">1,789 images</p>
+</div>
+<!-- People Category -->
+<div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+<div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 bg-orange-100 rounded-lg group-hover:bg-orange-200 transition-colors">
+<i class="ri-user-line text-orange-600 text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-900 mb-1">People</h3>
+<p class="text-sm text-gray-600">2,134 images</p>
+</div>
+<!-- Travel Category -->
+<div class="bg-white rounded-xl p-6 text-center hover:shadow-lg transition-shadow cursor-pointer group">
+<div class="w-12 h-12 flex items-center justify-center mx-auto mb-3 bg-red-100 rounded-lg group-hover:bg-red-200 transition-colors">
+<i class="ri-map-pin-line text-red-600 text-xl"></i>
+</div>
+<h3 class="font-semibold text-gray-900 mb-1">Travel</h3>
+<p class="text-sm text-gray-600">3,267 images</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Seller Dashboard Preview -->
+<section class="py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="bg-gradient-to-r from-primary to-blue-600 rounded-2xl p-12 text-white">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+<div>
+<h2 class="text-3xl font-bold mb-6">Start Earning From Your Creativity</h2>
+<p class="text-lg mb-8 text-blue-100">Join our community of successful creators and turn your passion into profit</p>
+<div class="grid grid-cols-2 gap-6 mb-8">
+<div class="text-center">
+<div class="text-3xl font-bold mb-2">50K+</div>
+<div class="text-blue-200">Active Creators</div>
+</div>
+<div class="text-center">
+<div class="text-3xl font-bold mb-2">$2.8M</div>
+<div class="text-blue-200">Total Earnings</div>
+</div>
+</div>
+<button class="bg-white text-primary px-8 py-3 rounded-button hover:bg-gray-100 transition-colors font-semibold whitespace-nowrap !rounded-button">
+Join as Seller
+</button>
+</div>
+<div class="bg-white/10 rounded-xl p-6 backdrop-blur-sm">
+<h3 class="text-xl font-semibold mb-4">Success Story</h3>
+<div class="flex items-center mb-4">
+<div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mr-4">
+<i class="ri-user-line text-xl"></i>
+</div>
+<div>
+<div class="font-semibold">Emma Rodriguez</div>
+<div class="text-blue-200 text-sm">Nature Photographer</div>
+</div>
+</div>
+<p class="text-blue-100 mb-4">"I've earned over $15,000 in my first year selling landscape photos. The platform is incredibly user-friendly and the community is amazing!"</p>
+<div class="text-2xl font-bold">$15,247</div>
+<div class="text-blue-200 text-sm">Earned in 12 months</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Purchases/Popular Section -->
+<section class="py-16 bg-gray-50">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between mb-12">
+<div>
+<h2 class="text-3xl font-bold text-gray-900 mb-2">Recently Sold</h2>
+<p class="text-gray-600">See what's popular in our marketplace</p>
+</div>
+</div>
+<div class="flex space-x-6 overflow-x-auto pb-4">
+<!-- Sale Item 1 -->
+<div class="flex-shrink-0 bg-white rounded-xl p-4 shadow-sm min-w-80">
+<div class="flex items-center space-x-4">
+<img src="https://readdy.ai/api/search-image?query=Beautiful%20sunset%20over%20ocean%20waves%2C%20golden%20hour%20photography%2C%20peaceful%20seascape%2C%20warm%20colors%2C%20professional%20nature%20shot&width=80&height=80&seq=sale001&orientation=squarish"
+alt="Ocean Sunset" class="w-16 h-16 rounded-lg object-cover object-top">
+<div class="flex-1">
+<h3 class="font-semibold text-gray-900">Ocean Sunset</h3>
+<p class="text-sm text-gray-600">Sold 2 minutes ago</p>
+<p class="text-primary font-semibold">$18.99</p>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-check-line text-secondary text-lg"></i>
+</div>
+</div>
+</div>
+<!-- Sale Item 2 -->
+<div class="flex-shrink-0 bg-white rounded-xl p-4 shadow-sm min-w-80">
+<div class="flex items-center space-x-4">
+<img src="https://readdy.ai/api/search-image?query=Urban%20cityscape%20at%20night%20with%20illuminated%20buildings%2C%20modern%20architecture%20photography%2C%20city%20lights%2C%20metropolitan%20skyline%20view&width=80&height=80&seq=sale002&orientation=squarish"
+alt="City Lights" class="w-16 h-16 rounded-lg object-cover object-top">
+<div class="flex-1">
+<h3 class="font-semibold text-gray-900">City Lights</h3>
+<p class="text-sm text-gray-600">Sold 5 minutes ago</p>
+<p class="text-primary font-semibold">$22.99</p>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-check-line text-secondary text-lg"></i>
+</div>
+</div>
+</div>
+<!-- Sale Item 3 -->
+<div class="flex-shrink-0 bg-white rounded-xl p-4 shadow-sm min-w-80">
+<div class="flex items-center space-x-4">
+<img src="https://readdy.ai/api/search-image?query=Fresh%20organic%20vegetables%20and%20fruits%20arrangement%2C%20healthy%20food%20photography%2C%20colorful%20produce%20display%2C%20farm%20fresh%20ingredients&width=80&height=80&seq=sale003&orientation=squarish"
+alt="Fresh Produce" class="w-16 h-16 rounded-lg object-cover object-top">
+<div class="flex-1">
+<h3 class="font-semibold text-gray-900">Fresh Produce</h3>
+<p class="text-sm text-gray-600">Sold 8 minutes ago</p>
+<p class="text-primary font-semibold">$14.99</p>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-check-line text-secondary text-lg"></i>
+</div>
+</div>
+</div>
+<!-- Sale Item 4 -->
+<div class="flex-shrink-0 bg-white rounded-xl p-4 shadow-sm min-w-80">
+<div class="flex items-center space-x-4">
+<img src="https://readdy.ai/api/search-image?query=Cozy%20coffee%20shop%20interior%20with%20warm%20lighting%2C%20cafe%20atmosphere%2C%20wooden%20furniture%2C%20comfortable%20seating%20area%2C%20inviting%20ambiance&width=80&height=80&seq=sale004&orientation=squarish"
+alt="Coffee Shop" class="w-16 h-16 rounded-lg object-cover object-top">
+<div class="flex-1">
+<h3 class="font-semibold text-gray-900">Coffee Shop</h3>
+<p class="text-sm text-gray-600">Sold 12 minutes ago</p>
+<p class="text-primary font-semibold">$16.99</p>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-check-line text-secondary text-lg"></i>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-gray-900 text-white py-16">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+<!-- Company Info -->
+<div>
+<h3 class="text-xl font-['Pacifico'] text-primary mb-4">ImageMarket</h3>
+<p class="text-gray-400 mb-4">The premier marketplace for buying and selling high-quality digital images.</p>
+<div class="flex space-x-4">
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-facebook-fill text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-twitter-fill text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-instagram-fill text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+</div>
+<div class="w-8 h-8 flex items-center justify-center">
+<i class="ri-linkedin-fill text-gray-400 hover:text-white cursor-pointer transition-colors"></i>
+</div>
+</div>
+</div>
+<!-- About -->
+<div>
+<h4 class="font-semibold mb-4">About</h4>
+<ul class="space-y-2 text-gray-400">
+<li><a href="#" class="hover:text-white transition-colors">About Us</a></li>
+<li><a href="#" class="hover:text-white transition-colors">How It Works</a></li>
+<li><a href="#" class="hover:text-white transition-colors">Success Stories</a></li>
+<li><a href="#" class="hover:text-white transition-colors">Blog</a></li>
+</ul>
+</div>
+<!-- Support -->
+<div>
+<h4 class="font-semibold mb-4">Support</h4>
+<ul class="space-y-2 text-gray-400">
+<li><a href="#" class="hover:text-white transition-colors">Help Center</a></li>
+<li><a href="#" class="hover:text-white transition-colors">Contact Us</a></li>
+<li><a href="#" class="hover:text-white transition-colors">Pricing</a></li>
+<li><a href="#" class="hover:text-white transition-colors">API</a></li>
+</ul>
+</div>
+<!-- Legal -->
+<div>
+<h4 class="font-semibold mb-4">Legal</h4>
+<ul class="space-y-2 text-gray-400">
+<li><a href="#" class="hover:text-white transition-colors">Terms of Service</a></li>
+<li><a href="#" class="hover:text-white transition-colors">Privacy Policy</a></li>
+<li><a href="#" class="hover:text-white transition-colors">License Agreement</a></li>
+<li><a href="#" class="hover:text-white transition-colors">Copyright</a></li>
+</ul>
+</div>
+</div>
+<!-- Newsletter -->
+<div class="border-t border-gray-800 pt-8 mb-8">
+<div class="max-w-md">
+<h4 class="font-semibold mb-4">Stay Updated</h4>
+<p class="text-gray-400 mb-4">Get the latest news and updates about new features and promotions.</p>
+<div class="flex gap-2">
+<input type="email" placeholder="Enter your email"
+class="flex-1 px-4 py-2 bg-gray-800 border border-gray-700 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-white text-sm">
+<button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-600 transition-colors font-medium whitespace-nowrap !rounded-button">
+Subscribe
+</button>
+</div>
+</div>
+</div>
+<!-- Copyright -->
+<div class="border-t border-gray-800 pt-8 text-center text-gray-400">
+<p>&copy; 2024 ImageMarket. All rights reserved.</p>
+</div>
+</div>
+</footer>
+<script id="upload-functionality">
+document.addEventListener('DOMContentLoaded', function() {
+const uploadZone = document.querySelector('.border-dashed');
+const fileInput = document.createElement('input');
+fileInput.type = 'file';
+fileInput.multiple = true;
+fileInput.accept = 'image/*';
+fileInput.style.display = 'none';
+document.body.appendChild(fileInput);
+uploadZone.addEventListener('click', () => fileInput.click());
+uploadZone.addEventListener('dragover', (e) => {
+e.preventDefault();
+uploadZone.classList.add('border-primary', 'bg-blue-50');
+});
+uploadZone.addEventListener('dragleave', () => {
+uploadZone.classList.remove('border-primary', 'bg-blue-50');
+});
+uploadZone.addEventListener('drop', (e) => {
+e.preventDefault();
+uploadZone.classList.remove('border-primary', 'bg-blue-50');
+const files = e.dataTransfer.files;
+handleFiles(files);
+});
+fileInput.addEventListener('change', (e) => {
+handleFiles(e.target.files);
+});
+function handleFiles(files) {
+Array.from(files).forEach(file => {
+if (file.type.startsWith('image/')) {
+console.log('File selected:', file.name);
+}
+});
+}
+});
+</script>
+<script id="category-navigation">
+document.addEventListener('DOMContentLoaded', function() {
+const categoryCards = document.querySelectorAll('.bg-white.rounded-xl.p-6');
+categoryCards.forEach(card => {
+card.addEventListener('click', function() {
+const categoryName = this.querySelector('h3').textContent;
+console.log('Category selected:', categoryName);
+});
+});
+});
+</script>
+<script id="image-interactions">
+document.addEventListener('DOMContentLoaded', function() {
+const imageCards = document.querySelectorAll('.group');
+imageCards.forEach(card => {
+const viewBtn = card.querySelector('.ri-eye-line')?.parentElement;
+const cartBtn = card.querySelector('.ri-shopping-cart-line')?.parentElement;
+const heartBtn = card.querySelector('.ri-heart-line')?.parentElement;
+if (viewBtn) {
+viewBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+console.log('Quick view clicked');
+});
+}
+if (cartBtn) {
+cartBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+console.log('Add to cart clicked');
+});
+}
+if (heartBtn) {
+heartBtn.addEventListener('click', (e) => {
+e.stopPropagation();
+const icon = heartBtn.querySelector('i');
+if (icon.classList.contains('ri-heart-line')) {
+icon.classList.remove('ri-heart-line');
+icon.classList.add('ri-heart-fill');
+} else {
+icon.classList.remove('ri-heart-fill');
+icon.classList.add('ri-heart-line');
+}
+});
+}
+});
+});
+</script>
+</body>
+</html>

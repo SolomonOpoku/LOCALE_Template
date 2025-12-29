@@ -17,8 +17,9 @@ export function Navbar() {
   // But for better UX in a SPA, we might want a consistent nav or a variation.
   // The design has a specific header for Sign Up. Let's make this the "App" navbar.
   const isAuthPage = location === "/auth";
+  const isAdminPage = location === "/admin";
 
-  if (isAuthPage) return null;
+  if (isAuthPage || isAdminPage) return null;
 
   return (
     <header className="w-full bg-white border-b border-gray-200 sticky top-0 z-50">
